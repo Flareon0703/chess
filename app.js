@@ -50,9 +50,10 @@
     for (var r = 0; r < 8; r++){
       squares.push([]);
       for (var c = 0; c < 8; c++){
-        var el = document.createElement('button');
-        el.type = 'button';
+        var el = document.createElement('div');
         el.className = 'sq ' + ((r + c) % 2 === 0 ? 'light' : 'dark');
+        el.setAttribute('role', 'button');
+        el.tabIndex = 0;
         el.dataset.r = String(r);
         el.dataset.c = String(c);
         var host = document.createElement('span');
@@ -67,6 +68,7 @@
         el.appendChild(rankEl);
         el.appendChild(fileEl);
         el.addEventListener('click', onSquareElClick);
+        el.addEventListener('keydown', onSquareKeyDown);
         boardEl.appendChild(el);
         squares[r].push({ el: el, host: host, rankEl: rankEl, fileEl: fileEl, key: '?' });
       }
@@ -74,6 +76,13 @@
   }
 
   function onSquareElClick(e){
+    var el = e.currentTarget;
+    onSquareClick(Number(el.dataset.r), Number(el.dataset.c));
+  }
+
+  function onSquareKeyDown(e){
+    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+    e.preventDefault();
     var el = e.currentTarget;
     onSquareClick(Number(el.dataset.r), Number(el.dataset.c));
   }
