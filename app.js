@@ -387,8 +387,10 @@
         var sq = squares[r][c];
         var el = sq.el;
         var p = state.board[r][c];
-        var orderStr = String((flipped ? 7 - r : r) * 8 + (flipped ? 7 - c : c));
-        if (el.style.order !== orderStr) el.style.order = orderStr;
+        var gr = String((flipped ? 7 - r : r) + 1);
+        var gc = String((flipped ? 7 - c : c) + 1);
+        if (el.style.gridRow !== gr) el.style.gridRow = gr;
+        if (el.style.gridColumn !== gc) el.style.gridColumn = gc;
         var cls = 'sq ' + ((r + c) % 2 === 0 ? 'light' : 'dark');
         if (selected && selected.r === r && selected.c === c) cls += ' selected';
         if (lastMove && ((lastMove.from.r === r && lastMove.from.c === c) || (lastMove.to.r === r && lastMove.to.c === c))) cls += ' last';
